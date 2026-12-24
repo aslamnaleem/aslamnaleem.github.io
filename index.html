@@ -1,250 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Aslam Naleem | Portfolio</title>
-    <link rel="stylesheet" href="style.css"/>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aslam Naleem | Portfolio</title>
+<meta name="description" content="Portfolio of Aslam Naleem: cybersecurity, infrastructure and IT asset management. Auckland, New Zealand.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="folio.css">
+<script>if(!location.hash)document.documentElement.classList.add('closed')</script>
+<noscript><style>#intro{display:none}</style></noscript>
 </head>
 <body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 
-    <div class="main-frame">
-        
-        <header class="navbar">
-            <div class="logo">AN.</div>
-            <nav>
-                <a href="#cv" class="active">HOME</a>
-                <a href="#projects">PROJECTS</a>
-                <a href="#experience">EXPERIENCE</a>
-                <a href="#certifications">CERTIFICATIONS</a>
-                <a href="#qualifications">QUALIFICATIONS</a>
-                <a href="#skills">SKILLS</a>
-                <a href="#contact">CONTACT</a>
-            </nav>
-        </header>
+<div id="intro">
+  <div class="stage">
+    <button class="folder" id="folder" aria-label="Open Aslam Naleem's portfolio">
+      <span class="f-back" style="clip-path:path('M0 70 Q0 46 26 46 L228 46 Q241 46 250 38 L282 10 Q293 0 308 0 L424 0 Q450 0 450 26 L450 328 Q450 354 424 354 L26 354 Q0 354 0 328 Z')"></span>
+      <svg class="edge e-back" viewBox="0 0 450 354" aria-hidden="true"><path d="M0 70 Q0 46 26 46 L228 46 Q241 46 250 38 L282 10 Q293 0 308 0 L424 0 Q450 0 450 26 L450 328 Q450 354 424 354 L26 354 Q0 354 0 328 Z"/></svg>
+      <span class="f-sheet s3"></span>
+      <span class="f-sheet s2"></span>
+      <span class="f-sheet s1"><b>Aslam Naleem</b><i></i><i></i><i></i></span>
+      <span class="f-front">
+        <span class="f-glass" style="clip-path:path('M0 27 Q0 0 30 0 L151 0 Q165 0 176 10 L202 34 Q213 46 228 46 L420 46 Q452 46 452 76 L452 236 Q452 264 424 264 L28 264 Q0 264 0 236 Z')"></span>
+        <svg class="edge" viewBox="0 0 452 264" aria-hidden="true"><path d="M0 27 Q0 0 30 0 L151 0 Q165 0 176 10 L202 34 Q213 46 228 46 L420 46 Q452 46 452 76 L452 236 Q452 264 424 264 L28 264 Q0 264 0 236 Z"/></svg>
+        <span class="f-label">My Portfolio<small>Aslam Naleem</small></span>
+        <span class="f-plus" aria-hidden="true"></span>
+      </span>
+    </button>
+  </div>
+  <p class="hint">Click the folder to open it</p>
+</div>
 
-        <main>
-            
-            <section id="cv" class="hero-section">
-                <div class="hero-text">
-                    <h1>ASLAM NALEEM</h1>
-                    <p class="role-title">Cybersecurity Analyst & IT Professional</p>
-                    <p class="tagline">IT professional with a background spanning network infrastructure, IT asset management, and ITIL-aligned service delivery, now building toward a dedicated cyber security career.</p>
-                    
-                    <div class="meta-info">
-                        <span>Mount Albert, Auckland, New Zealand</span>
-                        <span class="dot">•</span>
-                        <span>Masters in Applied Technology (Unitec)</span>
-                    </div>
-                    
-                    <div class="cta-buttons">
-                        <a href="assets/CV.pdf" target="_blank" class="btn btn-primary">DOWNLOAD CV</a>
-                        <a href="#contact" class="btn btn-secondary">CONTACT ME</a>
-                    </div>
-                </div>
-            </section>
+<div id="site">
+<nav class="tabs" aria-label="Sections">
+  <a href="#top">Profile</a><a href="#work">Experience</a><a href="#lab">Projects</a><a href="#certs">Credentials</a><a href="#contact">Contact</a>
+</nav>
 
-            <hr class="section-divider">
-
-            <section id="projects">
-                <h2>PROJECTS</h2>
-                <div class="project-hub-buttons">
-                    <a href="cyberprojects.html" class="btn btn-project">
-                        <span class="icon">🔒</span> Cybersecurity Projects
-                    </a>
-                    <a href="otherprojects.html" class="btn btn-project">
-                        <span class="icon">🚀</span> Other Projects
-                    </a>
-                </div>
-            </section>
-
-            <hr class="section-divider">
-
-            <section id="experience">
-                <h2>WORK EXPERIENCE</h2>
-                <div class="timeline">
-                    
-                    <div class="timeline-item">
-                        <details class="job-accordion">
-                            <summary class="item-header">
-                                <div class="logo-wrapper">
-                                    <img src="assets/ibm.png" alt="IBM Logo" class="brand-logo">
-                                </div>
-                                <div class="title-meta">
-                                    <div class="time-meta">
-                                        <h3>Asset Management Analyst</h3>
-                                        <span class="date">Sept 2025 - Present</span>
-                                    </div>
-                                    <p class="company">IBM New Zealand • Part Time</p>
-                                </div>
-                                <div class="arrow-container">
-                                    <svg class="chevron-icon" width="14" height="8" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                </div>
-                            </summary>
-                            <div class="accordion-content">
-                                <ul class="bullet-points">
-                                    <li>Maintained accurate inventory and asset records, generating operational reports that supported audit-readiness and programme compliance.</li>
-                                    <li>Applied structured tracking workflows to ensure records remained consistent, current, and aligned with organisational standards.</li>
-                                    <li>Coordinated with internal teams to deliver timely updates and clear communication across asset management systems.</li>
-                                    <li>Supported data accuracy and reporting in a fast-paced, detail-driven environment, demonstrating a proactive and solutions-focused approach.</li>
-                                    <li>Upheld process and compliance standards through reliable cross-team communication, demonstrating accountability and ownership at every step.</li>
-                                </ul>
-                            </div>
-                        </details>
-                    </div>
-
-                    <div class="timeline-item">
-                        <details class="job-accordion">
-                            <summary class="item-header">
-                                <div class="logo-wrapper">
-                                    <img src="assets/sbs-logo.png" alt="Safa British School Logo" class="brand-logo">
-                                </div>
-                                <div class="title-meta">
-                                    <div class="time-meta">
-                                        <h3>Systems Administrator & Infrastructure Engineer</h3>
-                                        <span class="date">Aug 2022 - Jul 2025</span>
-                                    </div>
-                                    <p class="company">Safa British School • United Arab Emirates • Full Time</p>
-                                </div>
-                                <div class="arrow-container">
-                                    <svg class="chevron-icon" width="14" height="8" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                </div>
-                            </summary>
-                            <div class="accordion-content">
-                                <ul class="bullet-points">
-                                    <li>Administered Active Directory including user account creation, password management, group administration, and access permissions, supporting identity and access control practices aligned with ITIL standards.</li>
-                                    <li>Configured and maintained networking equipment including routers, switches, firewalls, and access points, monitoring network performance for security and efficiency.</li>
-                                    <li>Managed IT asset records, software deployment, and procurement processes, maintaining audit-ready documentation across the organisation's technology environment.</li>
-                                    <li>Oversaw Microsoft 365 Admin, Azure Active Directory, and Adobe Admin Console, ensuring system access, user authentication, and platform security remained current and compliant.</li>
-                                    <li>Coordinated vendor relationships and technology procurement, ensuring timely availability of resources while applying structured risk and compliance considerations.</li>
-                                </ul>
-                            </div>
-                        </details>
-                    </div>
-
-                    <div class="timeline-item">
-                        <details class="job-accordion">
-                            <summary class="item-header">
-                                <div class="logo-wrapper">
-                                    <img src="assets/rrd-logo.png" alt="RR Donnelley Logo" class="brand-logo">
-                                </div>
-                                <div class="title-meta">
-                                    <div class="time-meta">
-                                        <h3>Document Specialist</h3>
-                                        <span class="date">Jan 2022 - Apr 2022</span>
-                                    </div>
-                                    <p class="company">RR Donnelley • Sri Lanka • Full Time</p>
-                                </div>
-                                <div class="arrow-container">
-                                    <svg class="chevron-icon" width="14" height="8" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                </div>
-                            </summary>
-                            <div class="accordion-content">
-                                <ul class="bullet-points">
-                                    <li>Conducted quality checks on SEC compliance documents for high-profile clients including Apple and Wells Fargo, upholding rigorous accuracy and regulatory standards.</li>
-                                    <li>Maintained and validated accurate records across company databases, supporting audit-readiness and data integrity.</li>
-                                    <li>Managed structured workflows using cloud-based applications, consistently delivering outputs on time and in line with compliance requirements.</li>
-                                    <li>Collected, validated and distributed information across teams, ensuring clear and timely communication in a detail-driven environment.</li>
-                                    <li>Contributed to organisational efficiency through agenda management, reporting, and coordinated stakeholder communication.</li>
-                                </ul>
-                            </div>
-                        </details>
-                    </div>
-
-                </div>
-            </section>
-
-            <hr class="section-divider">
-
-            <section id="certifications">
-                <h2>CERTIFICATIONS</h2>
-                <div class="certs-grid">
-                    
-                    <div class="cert-card">
-                        <div class="cert-logo-container">
-                            <img src="assets/aws-logo.png" alt="AWS Logo" class="brand-logo">
-                        </div>
-                        <div class="cert-info">
-                            <h3>AWS Solutions Architect Associate</h3>
-                            <p class="issuer">Amazon Web Services</p>
-                            <p class="cert-date">Issued: Feb 2026 • Expires: Feb 2029</p>
-                            <small class="cert-id">ID: AWS05461406</small>
-                        </div>
-                    </div>
-
-                    <div class="cert-card">
-                        <div class="cert-logo-container">
-                            <img src="assets/itil-logo.png" alt="ITIL 4 Logo" class="brand-logo">
-                        </div>
-                        <div class="cert-info">
-                            <h3>ITIL 4 Foundation</h3>
-                            <p class="issuer">PeopleCert</p>
-                            <p class="cert-date">Issued: 2023</p>
-                            <small class="cert-id">ID: GR671574362MN</small>
-                        </div>
-                    </div>
-
-                </div>
-            </section>
-
-            <hr class="section-divider">
-
-            <section id="qualifications">
-                <h2>QUALIFICATIONS</h2>
-                <div class="qual-container">
-                    <div class="qual-card">
-                        <h3>BEng (Hons) in Computer Networking</h3>
-                        <p class="institution">London Metropolitan University, 2021</p>
-                        <span class="grade">Second Class Upper</span>
-                    </div>
-                    <div class="qual-card">
-                        <h3>Masters in Applied Technology</h3>
-                        <p class="institution">Unitec New Zealand</p>
-                        <span class="grade ongoing">Currently Pursuing</span>
-                    </div>
-                </div>
-            </section>
-
-            <hr class="section-divider">
-
-            <section id="skills">
-                <h2>TECHNICAL SKILLS</h2>
-                <div class="skills-grid">
-                    <div class="skill-card">Active Directory</div>
-                    <div class="skill-card">ITIL 4 Framework</div>
-                    <div class="skill-card">Microsoft 365 Admin</div>
-                    <div class="skill-card">AWS Cloud</div>
-                    <div class="skill-card">Network Configuration</div>
-                    <div class="skill-card">Azure Active Directory</div>
-                    <div class="skill-card">Compliance Documentation</div>
-                    <div class="skill-card">Vendor Management</div>
-                    <div class="skill-card">IT Asset Management</div>
-                    <div class="skill-card">Access & Identity Management</div>
-                </div>
-            </section>
-
-            <hr class="section-divider">
-
-            <section id="contact">
-                <h2>CONTACT</h2>
-                <div class="contact-card">
-                    <p><strong>Email:</strong> <a href="mailto:aslam.m.naleem@gmail.com">aslam.m.naleem@gmail.com</a></p>
-                    <p><strong>Phone:</strong> +64223024451</p>
-                    <p><strong>GitHub:</strong> <a href="https://github.com/aslamnaleem" target="_blank" rel="noopener">github.com/aslamnaleem</a></p>
-                    <p><strong>Location:</strong> Mount Albert, Auckland, New Zealand</p>
-                </div>
-            </section>
-
-        </main>
+<main>
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1 aria-label="Aslam Naleem"><span class="split">Aslam</span><span class="split">Naleem</span></h1>
+    <p class="role">Cybersecurity Analyst &amp; IT Professional</p>
+    <p class="lede">IT professional with a background spanning network infrastructure, IT asset management, and ITIL-aligned service delivery, now building toward a dedicated cyber security career.</p>
+    <div class="actions">
+      <a class="btn solid" href="assets/CV.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn" href="#lab">See my security lab</a>
     </div>
+  </div>
+  <div class="hang" id="hang">
+    <div class="swing" id="swing">
+      <div class="lanyard"></div>
+      <div class="badge tilt">
+        <div class="clip"></div>
+        <div class="mono">AN</div>
+        <strong>Aslam Naleem</strong>
+        <span>Mount Albert, Auckland</span>
+        <span>Masters in Applied Technology, Unitec</span>
+        <div class="bars" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="drag-note">Drag the badge</p>
+  </div>
+</section>
 
-    <script src="script.js"></script>
+<section id="work">
+  <h2>Where I've worked</h2>
+  <div class="stack">
+    <article class="sheet" style="--i:0;--tab:#3d5afe">
+      <header><img src="assets/ibm.png" alt=""><div><h3>Asset Management Analyst</h3><p>IBM New Zealand, part time</p></div><time>Sept 2025 to present</time></header>
+      <ul>
+        <li>Maintained accurate inventory and asset records, generating operational reports that supported audit-readiness and programme compliance.</li>
+        <li>Applied structured tracking workflows to ensure records remained consistent, current, and aligned with organisational standards.</li>
+        <li>Coordinated with internal teams to deliver timely updates and clear communication across asset management systems.</li>
+        <li>Supported data accuracy and reporting in a fast-paced, detail-driven environment, demonstrating a proactive and solutions-focused approach.</li>
+        <li>Upheld process and compliance standards through reliable cross-team communication, demonstrating accountability and ownership at every step.</li>
+      </ul>
+    </article>
+    <article class="sheet" style="--i:1;--tab:#ffb224">
+      <header><img src="assets/sbs-logo.png" alt=""><div><h3>Systems Administrator &amp; Infrastructure Engineer</h3><p>Safa British School, United Arab Emirates, full time</p></div><time>Aug 2022 to Jul 2025</time></header>
+      <ul>
+        <li>Administered Active Directory including user account creation, password management, group administration, and access permissions, supporting identity and access control practices aligned with ITIL standards.</li>
+        <li>Configured and maintained networking equipment including routers, switches, firewalls, and access points, monitoring network performance for security and efficiency.</li>
+        <li>Managed IT asset records, software deployment, and procurement processes, maintaining audit-ready documentation across the organisation's technology environment.</li>
+        <li>Oversaw Microsoft 365 Admin, Azure Active Directory, and Adobe Admin Console, ensuring system access, user authentication, and platform security remained current and compliant.</li>
+        <li>Coordinated vendor relationships and technology procurement, ensuring timely availability of resources while applying structured risk and compliance considerations.</li>
+      </ul>
+    </article>
+    <article class="sheet" style="--i:2;--tab:#e5484d">
+      <header><img src="assets/rrd-logo.png" alt=""><div><h3>Document Specialist</h3><p>RR Donnelley, Sri Lanka, full time</p></div><time>Jan 2022 to Apr 2022</time></header>
+      <ul>
+        <li>Conducted quality checks on SEC compliance documents for high-profile clients including Apple and Wells Fargo, upholding rigorous accuracy and regulatory standards.</li>
+        <li>Maintained and validated accurate records across company databases, supporting audit-readiness and data integrity.</li>
+        <li>Managed structured workflows using cloud-based applications, consistently delivering outputs on time and in line with compliance requirements.</li>
+        <li>Collected, validated and distributed information across teams, ensuring clear and timely communication in a detail-driven environment.</li>
+        <li>Contributed to organisational efficiency through agenda management, reporting, and coordinated stakeholder communication.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="lab">
+  <h2>Wazuh SIEM/XDR lab on AWS</h2>
+  <p class="intro-p">A single-node Wazuh 4.9.2 manager watching four agents on EC2. Pick a point on the map to see what happened there.</p>
+  <div class="map">
+    <div class="board" id="board">
+      <svg id="wires" aria-hidden="true"></svg>
+      <button class="node mgr" data-k="mgr" style="--x:50;--y:50">Wazuh manager</button>
+      <button class="node" data-k="win" style="--x:80;--y:22">Windows Server</button>
+      <button class="node" data-k="lin" style="--x:80;--y:78">Ubuntu agent</button>
+      <button class="node" data-k="snort" style="--x:20;--y:80">Snort 3 sensor</button>
+      <button class="node" data-k="lin2" style="--x:20;--y:20">Ubuntu agent</button>
+      <span class="threat" style="--x:54;--y:7">Source in France</span>
+    </div>
+    <div class="readout" id="readout" aria-live="polite"></div>
+  </div>
+
+  <h3 class="sub">Evidence</h3>
+  <div class="pins" id="pins"></div>
+  <p class="more"><a href="wazuh.html">Read the full lab write-up</a></p>
+
+  <div class="app">
+    <div>
+      <h2>Countdown app</h2>
+      <p class="intro-p">A scheduling tool for due dates and milestones, with a priority flag for the ones that matter.</p>
+      <p class="clock-label">Time left in this year</p>
+      <div class="clock" id="clock"></div>
+      <p class="more"><a href="countdown.html">See the app screens</a></p>
+    </div>
+    <div class="fan">
+      <img src="countdown/1.png" alt="Countdown sign-in screen" loading="lazy">
+      <img src="countdown/2.png" alt="Countdown empty home screen" loading="lazy">
+      <img src="countdown/3.png" alt="Countdown new task form" loading="lazy">
+      <img src="countdown/4.png" alt="Countdown running task" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <h2>Certifications and study</h2>
+  <div class="cards">
+    <div class="holo tilt"><img src="assets/aws-logo.png" alt=""><h3>AWS Solutions Architect Associate</h3><p>Amazon Web Services</p><p>Issued Feb 2026, expires Feb 2029</p><code>AWS05461406</code></div>
+    <div class="holo tilt"><img src="assets/itil-logo.png" alt=""><h3>ITIL 4 Foundation</h3><p>PeopleCert</p><p>Issued 2023</p><code>GR671574362MN</code></div>
+  </div>
+  <div class="degrees">
+    <div><h3>Masters in Applied Technology</h3><p>Unitec New Zealand, currently pursuing</p></div>
+    <div><h3>BEng (Hons) in Computer Networking</h3><p>London Metropolitan University, 2021, Second Class Upper</p></div>
+  </div>
+</section>
+
+<div class="tapes" aria-label="Technical skills">
+  <div class="tape a"><p>Active Directory<b></b>AWS Cloud<b></b>Network Configuration<b></b>Microsoft 365 Admin<b></b>Azure Active Directory<b></b></p></div>
+  <div class="tape b"><p>Access &amp; Identity Management<b></b>ITIL 4 Framework<b></b>IT Asset Management<b></b>Compliance Documentation<b></b>Vendor Management<b></b></p></div>
+</div>
+
+<section id="contact">
+  <div class="card">
+  <h2>Let's talk</h2>
+  <a class="big" href="mailto:aslam.m.naleem@gmail.com">aslam.m.naleem@gmail.com</a>
+  <p><a href="tel:+64223024451">+64 22 302 4451</a></p>
+  <p><a href="https://github.com/aslamnaleem" target="_blank" rel="noopener">github.com/aslamnaleem</a></p>
+  <p>Mount Albert, Auckland, New Zealand</p>
+  <button class="btn" id="close">Close the folder</button>
+  </div>
+</section>
+</main>
+</div>
+
+<dialog id="zoom"><div class="view"><img alt=""></div><p></p><form method="dialog"><button class="btn solid">Close</button></form></dialog>
+<script src="folio.js"></script>
 </body>
 </html>

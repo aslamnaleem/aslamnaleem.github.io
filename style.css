@@ -618,3 +618,33 @@ section h2 {
         align-items: flex-start;
     }
 }
+/* ==========================================================================
+   10. LIQUID GLASS THEME
+   ========================================================================== */
+:root {
+    --bg-color: rgba(255, 255, 255, 0.55);
+    --accent-blue: #245a9c;
+    --text-dark: #14161c;
+    --text-muted: #4a5161;
+    --flat-shadow-drop: inset 0 1px 1px #fff, inset 0 0 22px rgba(255,255,255,.55), 0 1px 2px rgba(27,34,51,.08), 0 20px 40px -18px rgba(27,34,51,.3);
+    --flat-shadow-inset: inset 0 1px 1px #fff, inset 0 0 28px #fff, 0 10px 24px -14px rgba(27,34,51,.35);
+}
+html { background: #f1f2f4 radial-gradient(rgba(0,0,0,.07) 4px, transparent 5px) 0 0 / 38px 38px; }
+body { background: none; }
+body::before {
+    content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+    background:
+        radial-gradient(40% 18% at 22% 24%, rgba(255,127,134,.45), transparent 70%),
+        radial-gradient(45% 22% at 80% 50%, rgba(91,143,208,.45), transparent 70%),
+        radial-gradient(40% 20% at 35% 80%, rgba(224,171,140,.45), transparent 70%);
+}
+body::after { display: none; }
+.main-frame {
+    background: linear-gradient(140deg, rgba(255,255,255,.72), rgba(255,255,255,.4));
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    backdrop-filter: blur(26px) saturate(180%);
+    border: 1px solid rgba(255,255,255,.85);
+    box-shadow: var(--flat-shadow-drop);
+}
+.qual-card, .nav-ring, .pill { border: 1px solid rgba(255,255,255,.9); }
+.sonar-ping { border-color: rgba(36, 90, 156, 0.4); }
