@@ -104,7 +104,7 @@ function wire() {
     if (!still) out += `<circle r="4" ${color}><animate attributeName="cx" values="${at(a)};${at(b)}" dur="${dur}s" repeatCount="indefinite"/><animate attributeName="cy" values="${ay(a)};${ay(b)}" dur="${dur}s" repeatCount="indefinite"/></circle>`;
   };
   nodes.filter(b => b !== mgr).forEach((b, i) => link(b, mgr, '', 2 + i * .45, ''));
-  link($('.threat'), $('[data-k=win]'), 'atk', 1.3, 'style="fill:#d9414a"');
+  link($('.threat'), $('[data-k=win]'), 'atk', 1.3, 'style="fill:#ff2e93"');
   svg.innerHTML = out;
 }
 wire();
