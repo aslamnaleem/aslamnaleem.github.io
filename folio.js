@@ -3,6 +3,13 @@ const root = document.documentElement;
 root.classList.add('js');
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hovers = matchMedia('(hover: hover)').matches;
+
+if (!hovers) $('.hint').textContent = 'Tap the folder to open it';
+
+/* size the folder to the screen */
+const fit = () => $('.stage').style.setProperty('--k', Math.min(1, (innerWidth - 28) / 460, (innerHeight - 150) / 360).toFixed(3));
+fit(); addEventListener('resize', fit);
 
 /* letters of the name */
 let n = 0;
@@ -14,13 +21,14 @@ let busy = false;
 if (!root.classList.contains('closed')) document.body.classList.add('lit');
 folder.addEventListener('click', () => {
   if (busy) return; busy = true;
-  scrollTo(0, 0);
+  scrollTo({top: 0, behavior: 'instant'});
+  folder.style.removeProperty('--rx'); folder.style.removeProperty('--ry');
   intro.classList.add('opening');
-  setTimeout(() => { intro.classList.add('leaving'); document.body.classList.add('lit'); swingV = 2.6; }, still ? 0 : 1700);
-  setTimeout(() => { root.classList.remove('closed'); intro.classList.remove('opening', 'leaving'); busy = false; $('.tabs a').focus({preventScroll: true}); }, still ? 50 : 2250);
+  setTimeout(() => { intro.classList.add('leaving'); document.body.classList.add('lit'); swingV = 2.6; wake(); }, still ? 0 : 1700);
+  setTimeout(() => { root.classList.remove('closed'); onScroll(); intro.classList.remove('opening', 'leaving'); busy = false; $('.tabs a').focus({preventScroll: true}); }, still ? 50 : 2250);
 });
 addEventListener('pointermove', e => {
-  if (!root.classList.contains('closed') || busy) return;
+  if (!hovers || e.pointerType !== 'mouse' || !root.classList.contains('closed') || busy) return;
   folder.style.setProperty('--ry', (e.clientX / innerWidth - .5) * 18 + 'deg');
   folder.style.setProperty('--rx', (.5 - e.clientY / innerHeight) * 12 + 'deg');
 });
@@ -33,7 +41,7 @@ $('#close').addEventListener('click', () => {
 /* light follows the pointer: background drift and a highlight on each pane of glass */
 const panes = '.badge,.sheet,.board,.readout,.pin,.clock div,.holo,.degrees div,#contact .card';
 addEventListener('pointermove', e => {
-  if (still) return;
+  if (still || e.pointerType !== 'mouse') return;
   const bl = $('.blobs');
   bl.style.setProperty('--px', (e.clientX / innerWidth - .5) * -50 + 'px');
   bl.style.setProperty('--py', (e.clientY / innerHeight - .5) * -50 + 'px');
@@ -41,28 +49,30 @@ addEventListener('pointermove', e => {
   const el = e.target.closest?.(panes);
   if (el) { const r = el.getBoundingClientRect(); el.style.setProperty('--gx', e.clientX - r.left + 'px'); el.style.setProperty('--gy', e.clientY - r.top + 'px'); }
 });
-addEventListener('resize', () => wire());
 
 /* swinging badge */
 const swing = $('#swing');
-let angle = 0, swingV = still ? 0 : 1.2, held = false;
-swing.addEventListener('pointerdown', e => { held = true; swing.setPointerCapture(e.pointerId); });
-swing.addEventListener('pointermove', e => {
-  if (!held) return;
+let angle = 0, swingV = still ? 0 : 1.2, held = false, running = false, last = 0;
+function step(t) {
+  const dt = Math.min(3, last ? (t - last) / 16.67 : 1); last = t;
+  if (!held) { swingV += -angle * .006 * dt; swingV *= Math.pow(.988, dt); angle += swingV * dt; swing.style.rotate = angle.toFixed(2) + 'deg'; }
+  if (!held && (Math.abs(angle) > .05 || Math.abs(swingV) > .05)) requestAnimationFrame(step); else running = false;
+}
+function wake() { if (!running && !still) { running = true; last = 0; requestAnimationFrame(step); } }
+const drag = e => {
   const r = $('#hang').getBoundingClientRect();
   angle = Math.max(-40, Math.min(40, -Math.atan2(e.clientX - (r.left + r.width / 2), Math.max(80, e.clientY - r.top)) * 57.3));
   swingV = 0; swing.style.rotate = angle + 'deg';
-});
-['pointerup', 'pointercancel'].forEach(t => swing.addEventListener(t, () => held = false));
-(function physics() {
-  if (!held) { swingV += -angle * .006; swingV *= .988; angle += swingV; swing.style.rotate = angle.toFixed(2) + 'deg'; }
-  if (!still) requestAnimationFrame(physics);
-})();
+};
+swing.addEventListener('pointerdown', e => { held = true; swing.setPointerCapture(e.pointerId); });
+swing.addEventListener('pointermove', e => { if (held) drag(e); });
+['pointerup', 'pointercancel'].forEach(t => swing.addEventListener(t, () => { held = false; wake(); }));
+wake();
 
 /* tilt */
 $$('.tilt').forEach(el => {
   el.addEventListener('pointermove', e => {
-    if (still) return;
+    if (still || e.pointerType !== 'mouse') return;
     const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     el.style.setProperty('--ty', (x - .5) * 18 + 'deg'); el.style.setProperty('--tx', (.5 - y) * 14 + 'deg'); el.style.setProperty('--mx', x * 100 + '%');
   });
@@ -98,6 +108,7 @@ function wire() {
   svg.innerHTML = out;
 }
 wire();
+new IntersectionObserver(([e]) => e.isIntersecting ? $('#wires').unpauseAnimations() : $('#wires').pauseAnimations()).observe($('#board'));
 
 /* evidence photos */
 const shots = [['2', 'Four enrolled agents'], ['12', 'Failed Windows logon, geolocated to France'], ['6', 'SSH login attempt with a non-existent user'], ['7', 'Active Response rule in ossec.conf'],
@@ -106,7 +117,7 @@ const shots = [['2', 'Four enrolled agents'], ['12', 'Failed Windows logon, geol
 const dlg = $('#zoom');
 shots.forEach(([f, cap], i) => {
   const b = document.createElement('button');
-  b.className = 'pin reveal'; b.style.setProperty('--r', [-3, 2, -1.5, 3, 1][i % 5] + 'deg');
+  b.className = 'pin reveal'; b.type = 'button'; b.style.setProperty('--r', [-3, 2, -1.5, 3, 1][i % 5] + 'deg');
   b.innerHTML = `<img src="wazuh/${f}.png" alt="" loading="lazy">${cap}`;
   b.onclick = () => { dlg.querySelector('img').src = `wazuh/${f}.png`; dlg.querySelector('img').alt = cap; dlg.querySelector('p').textContent = cap; dlg.showModal(); };
   $('#pins').append(b);
@@ -119,29 +130,49 @@ $$('h2, .holo, .degrees>div').forEach(el => el.classList.add('reveal'));
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), {threshold: .15});
 $$('.reveal, .fan').forEach(el => io.observe(el));
 
+/* in-page links scroll without changing the address, so a reload starts at the folder again */
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(a.hash).scrollIntoView({behavior: still ? 'auto' : 'smooth'}); }));
+
 /* scroll: tabs, tapes, stacked sheets */
-const links = $$('.tabs a'), sheets = $$('.sheet');
+const links = $$('.tabs a'), sheets = $$('.sheet'), stack = $('.stack');
+$$('.tape p').forEach(p => p.innerHTML += p.innerHTML + p.innerHTML);
+function layout() {
+  // sheets only stack when the tallest one fits on screen, otherwise its end could never be read
+  const fits = !still && sheets.every((s, i) => s.offsetHeight < innerHeight - 36 - i * 46 - 70);
+  stack.classList.toggle('sticky', fits);
+  sheets.forEach(s => { s.style.scale = ''; if (!fits && !still && !s.classList.contains('seen')) { s.classList.add('reveal'); io.observe(s); } if (fits) s.classList.remove('reveal'); });
+  onScroll();
+}
+let queued = false;
 function onScroll() {
+  queued = false;
   let cur = links[0];
   links.forEach(a => { if ($(a.hash).getBoundingClientRect().top < innerHeight * .5) cur = a; });
   links.forEach(a => a.classList.toggle('on', a === cur));
   if (still) return;
   const t = $('.tapes').getBoundingClientRect().top - innerHeight;
-  $('.tape.a p').style.setProperty('--shift', t * .35 + 'px');
-  $('.tape.b p').style.setProperty('--shift', (-t * .35 - 900) + 'px');
+  if (t < 0 && t > -innerHeight * 2) {
+    $('.tape.a p').style.transform = `translate3d(${t * .35}px,0,0)`;
+    $('.tape.b p').style.transform = `translate3d(${-t * .35 - 900}px,0,0)`;
+  }
+  if (!stack.classList.contains('sticky')) return;
+  const tops = sheets.map(s => s.getBoundingClientRect().top);
   sheets.forEach((s, i) => {
-    const next = sheets[i + 1];
-    const k = next && innerWidth > 820 ? Math.max(0, Math.min(1, 1 - (next.getBoundingClientRect().top - s.getBoundingClientRect().top - 46) / s.offsetHeight)) : 0;
-    s.style.scale = 1 - k * .05; s.style.filter = `brightness(${1 - k * .3})`;
+    const k = i < sheets.length - 1 ? Math.max(0, Math.min(1, 1 - (tops[i + 1] - tops[i] - 46) / s.offsetHeight)) : 0;
+    s.style.scale = (1 - k * .05).toFixed(4);
   });
 }
-addEventListener('scroll', onScroll, {passive: true}); onScroll();
+addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, {passive: true});
+let wide = innerWidth, tall = innerHeight;
+addEventListener('resize', () => { if (innerWidth !== wide || Math.abs(innerHeight - tall) > 160) { wide = innerWidth; tall = innerHeight; layout(); } });
+document.fonts.ready.then(layout); layout();
 
 /* live countdown */
+$('#clock').innerHTML = ['days', 'hours', 'minutes', 'seconds'].map(l => `<div><b></b>${l}</div>`).join('');
+const digits = $$('#clock b');
 function tick() {
   const now = new Date(), left = new Date(now.getFullYear() + 1, 0, 1) - now;
-  const parts = [['days', left / 864e5], ['hours', left / 36e5 % 24], ['minutes', left / 6e4 % 60], ['seconds', left / 1e3 % 60]];
-  $('#clock').innerHTML = parts.map(([l, v]) => `<div><b>${String(v | 0).padStart(2, '0')}</b>${l}</div>`).join('');
+  [left / 864e5, left / 36e5 % 24, left / 6e4 % 60, left / 1e3 % 60].forEach((v, i) => digits[i].textContent = String(v | 0).padStart(2, '0'));
 }
 tick(); setInterval(tick, 1000);
 })();

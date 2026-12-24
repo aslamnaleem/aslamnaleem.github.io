@@ -648,3 +648,8 @@ body::after { display: none; }
 }
 .qual-card, .nav-ring, .pill { border: 1px solid rgba(255,255,255,.9); }
 .sonar-ping { border-color: rgba(36, 90, 156, 0.4); }
+
+/* touch devices: skip live blur on the tall page panel so scrolling stays smooth */
+@media (hover: none) {
+    .main-frame { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
