@@ -122,6 +122,66 @@
   <div class="pins" id="pins"></div>
   <p class="more"><a href="wazuh.html">Read the full lab write-up</a></p>
 
+</section>
+
+<section id="network">
+  <h2>Multi-site enterprise network</h2>
+  <p class="intro-p">A lab build for a case-study biscuit manufacturer: a segmented head office, and branches joined over an MPLS Layer 3 VPN. Below, a packet follows the path recorded in my lab.</p>
+
+  <div class="trace">
+    <div class="views" role="group" aria-label="Choose a view">
+      <button type="button" data-view="local" aria-pressed="true">Near you</button>
+      <button type="button" data-view="lab" aria-pressed="false">Original lab</button>
+    </div>
+    <p id="viewnote" class="fine"></p>
+    <div class="dirs" role="group" aria-label="Replay a traceroute">
+      <button type="button" data-dir="kc" aria-pressed="true">Branch to head office</button>
+      <button type="button" data-dir="ck" aria-pressed="false">Head office to branch</button>
+    </div>
+    <div id="route" class="route">
+      <div class="hop"><b>ASA</b><span><em data-site="branch">Kandy</em> firewall<small>192.168.11.1</small></span></div>
+      <div class="hop"><b>PE</b><span><em data-site="branch">Kandy</em> router<small>VRF FIRM</small></span></div>
+      <div class="hop core"><b>P</b><span>Provider core<small>ISP 1 and ISP 2</small></span></div>
+      <div class="hop"><b>PE</b><span><em data-site="hq">Colombo</em> HQ router<small>VRF FIRM</small></span></div>
+      <div class="hop"><b>ASA</b><span><em data-site="hq">Colombo</em> firewall<small>192.168.10.4</small></span></div>
+      <div class="pkt" aria-hidden="true"></div>
+    </div>
+    <p id="hopnote" aria-live="polite"></p>
+    <pre id="term">CISCO_ASA_KANDY#trace 192.168.10.4</pre>
+    <p class="fine" id="srcnote"></p>
+  </div>
+
+  <h3>What I configured at the head office</h3>
+  <div class="builds">
+    <div><h4>Segmentation</h4><p>Department VLANs shared between switches with VTP, routed with router-on-a-stick and addressed from DHCP pools.</p>
+      <ul><li>Server room</li><li>CCTV</li><li>IT</li><li>HR</li><li>Finance</li><li>Quality control</li><li>Managers</li><li>Conference room</li><li>Counter</li></ul></div>
+    <div><h4>Resilience</h4><p>Two routers sharing one virtual gateway with GLBP, PAgP EtherChannel between switches, and OSPF for internal routing.</p></div>
+    <div><h4>Access and edge security</h4><p>Port security that shut the port when an unknown device was plugged in, SSH and AAA configuration, and Cisco ASA inspection and NAT rules.</p></div>
+    <div><h4>Services</h4><p>An FTP server on IIS in Azure, device registration in Azure IoT Hub, and an on-premises proxy server, each tested from a client.</p></div>
+  </div>
+
+  <details>
+    <summary>Show the MPLS VPN configuration</summary>
+    <pre>! provider-facing routing with label distribution
+router ospf 1
+ mpls ldp autoconfig
+
+! customer VRF on each edge router
+ip vrf FIRM
+ rd 12:12
+ route-target both 12:12
+
+! carry site routes between edges with MP-BGP
+router bgp 1
+ address-family ipv4 vrf FIRM
+  redistribute ospf 2
+router ospf 2
+ redistribute bgp 1 subnets</pre>
+  </details>
+  <p class="fine">The wider design also covered SD-WAN, Cisco DNA Center, site Wi-Fi coverage, hardware selection and a maintenance schedule. Those were planned on paper, not built.</p>
+</section>
+
+<section id="countdown">
   <div class="app">
     <div>
       <h2>Countdown app</h2>
@@ -170,6 +230,7 @@
 </div>
 
 <dialog id="zoom"><div class="view"><img alt=""></div><p></p><form method="dialog"><button class="btn solid">Close</button></form></dialog>
+<script src="network.js" defer></script>
 <script src="folio.js"></script>
 </body>
 </html>

@@ -128,7 +128,7 @@ body::after {
     font-size: 13px;
     margin-left: 25px;
     letter-spacing: 1px;
-    transition: all 0.3s ease;
+    transition: color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .navbar nav a:hover, .navbar nav a.active {
@@ -201,7 +201,7 @@ body::after {
     font-weight: 600;
     letter-spacing: 0.5px;
     text-decoration: none;
-    transition: all 0.3s ease;
+    transition: color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
     text-align: center;
 }
 
@@ -267,7 +267,7 @@ section h2 {
     justify-content: center;
     gap: 12px;
     text-decoration: none;
-    transition: all 0.3s ease;
+    transition: color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .btn-project .icon {
@@ -681,3 +681,6 @@ body::before {
 #current-index-display { color: #ff2e93 !important; }
 .dot.active { background: #ff2e93; }
 .borderless-frame { filter: drop-shadow(0 20px 30px rgba(0,0,0,.7)) !important; }
+
+/* no live blur behind the scrolling frame: the panel is already nearly opaque */
+.main-frame { -webkit-backdrop-filter: none; backdrop-filter: none; }

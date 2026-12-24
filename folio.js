@@ -40,14 +40,20 @@ $('#close').addEventListener('click', () => {
 
 /* light follows the pointer: background drift and a highlight on each pane of glass */
 const panes = '.badge,.sheet,.board,.readout,.pin,.clock div,.holo,.degrees div,#contact .card';
-addEventListener('pointermove', e => {
-  if (still || e.pointerType !== 'mouse') return;
+let pointer = null;
+function light() {
+  const e = pointer; pointer = null;
   const bl = $('.blobs');
   bl.style.setProperty('--px', (e.clientX / innerWidth - .5) * -50 + 'px');
   bl.style.setProperty('--py', (e.clientY / innerHeight - .5) * -50 + 'px');
-  folder.style.setProperty('--mx', (1 - e.clientX / innerWidth) * 100 + '%');
+  if (root.classList.contains('closed')) folder.style.setProperty('--mx', (1 - e.clientX / innerWidth) * 100 + '%');
   const el = e.target.closest?.(panes);
   if (el) { const r = el.getBoundingClientRect(); el.style.setProperty('--gx', e.clientX - r.left + 'px'); el.style.setProperty('--gy', e.clientY - r.top + 'px'); }
+}
+addEventListener('pointermove', e => {
+  if (still || e.pointerType !== 'mouse') return;
+  if (!pointer) requestAnimationFrame(light);
+  pointer = e;
 });
 
 /* swinging badge */
