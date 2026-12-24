@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Wazuh SIEM Deployment | Aslam Naleem</title>
+    <title>Wazuh SIEM Lab on AWS | Aslam Naleem</title>
     <link rel="stylesheet" href="style.css"/>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -149,6 +149,12 @@
             transform: scale(1.4);
             box-shadow: 0 0 10px rgba(0, 122, 204, 0.4);
         }
+
+        /* Keep captions visible on narrow screens */
+        @media (max-width: 768px) {
+            .deck-viewport { padding-bottom: calc(56.25% + 70px); }
+            .theater-caption { margin-top: 12px; font-size: 12px; }
+        }
     </style>
 </head>
 <body>
@@ -170,8 +176,8 @@
             <!-- Smooth Project Intro Section -->
             <section class="hero-section">
                 <div class="hero-text">
-                    <h1>Distributed Cloud SecOps Infrastructure & SIEM Orchestration</h1>
-                    <p class="role-title">Cloud Security & Compliance Engineering</p>
+                    <h1>Wazuh SIEM/XDR Lab on AWS</h1>
+                    <p class="role-title">Threat Detection & Security Monitoring</p>
                     
                     <div class="tech-stack-pills">
                         <span class="pill">Wazuh XDR</span>
@@ -183,8 +189,40 @@
                     </div>
 
                     <p class="tagline" style="margin-top: 25px;">
-                        <strong>Executive Summary:</strong> Deployed a highly available, distributed Wazuh SIEM/XDR architecture on AWS EC2 instances to orchestrate threat detection across heterogeneous enterprise environments. This production-grade implementation unifies continuous log aggregation, system file telemetry, automated active response mitigation loops, and direct compliance alignment mapping into a single defensive operations dashboard.
+                        <strong>Summary:</strong> Built a single-node Wazuh 4.9.2 lab on AWS EC2 monitoring four agents: three Ubuntu hosts (one of them a Snort 3 sensor) and one Windows Server 2019. Used it to investigate authentication failures, track file and registry changes, assess vulnerabilities and CIS benchmark compliance, and configure automated firewall blocking.
                     </p>
+                </div>
+            </section>
+
+            <hr class="section-divider">
+
+            <section id="findings">
+                <h2>WHAT I DETECTED AND DID</h2>
+                <div class="qual-container">
+                    <div class="qual-card">
+                        <h3>Failed Administrator logon from abroad</h3>
+                        <p class="institution">A failed NTLM logon to the Windows server&#39;s Administrator account, from a source IP geolocated to France. Traced through the decoded event fields: account, protocol, status code and source address.</p>
+                    </div>
+                    <div class="qual-card">
+                        <h3>SSH logins with unknown users</h3>
+                        <p class="institution">Wazuh rule 5710 flagged SSH login attempts for a non-existent account on a Linux host, with the source IP and raw log line captured for triage.</p>
+                    </div>
+                    <div class="qual-card">
+                        <h3>Automated response</h3>
+                        <p class="institution">Configured Wazuh Active Response to run firewall-drop on the affected host when rule 5710 fires, blocking the source for 120 seconds.</p>
+                    </div>
+                    <div class="qual-card">
+                        <h3>Hardening gaps</h3>
+                        <p class="institution">A CIS Ubuntu 22.04 assessment scored one host at 42% (76 checks passed, 104 failed), including unrestricted SSH access. This is the baseline to remediate against.</p>
+                    </div>
+                    <div class="qual-card">
+                        <h3>Vulnerability exposure</h3>
+                        <p class="institution">Vulnerability detection reported 3 critical and 149 high severity findings on the same host. The AWS kernel package accounted for most of its findings overall.</p>
+                    </div>
+                    <div class="qual-card">
+                        <h3>Windows integrity monitoring</h3>
+                        <p class="institution">File Integrity Monitoring recorded registry changes on the Windows server, mapped to PCI DSS controls and MITRE ATT&CK tactics.</p>
+                    </div>
                 </div>
             </section>
 
@@ -193,88 +231,86 @@
             <!-- Showcase Subsection: Cinematic Borderless Interactive Deck -->
             <!-- Showcase Subsection: Fixed Wide-Format Stage Deck -->
             <section id="app-tour">
-                <h2>Security Operations & Telemetry Ledger</h2>
+                <h2>EVIDENCE</h2>
                 
                 <div class="theater-stage">
                     <div class="deck-viewport">
                         
-                        <!-- Slide 1: Core Dashboard & Ingestion -->
                         <div class="slide-panel active">
                             <div style="width: 100%; height: 85%; display: flex; justify-content: center; align-items: center;">
-                                <img src="wazuh/2.png" class="borderless-frame" alt="2">
+                                <img src="wazuh/2.png" class="borderless-frame" alt="Four enrolled agents: three Ubuntu (including a Snort 3 sensor) and one Windows Server">
                             </div>
-                            <div class="theater-caption">Wazuh dashboard with connected Ubuntu and Windows agents within a controlled AWS lab</div>
-                        </div>
-
-                        <!-- Slide 2: Active Response / Attack Simulation -->
-                        <div class="slide-panel">
-                            <div style="width: 100%; height: 85%; display: flex; justify-content: center; align-items: center;">
-                                <img src="wazuh/1.png" class="borderless-frame" alt="1">
-                            </div>
-                            <div class="theater-caption">Wazuh dashboard with active agents within a controlled AWS Lab.</div>
+                            <div class="theater-caption">Four enrolled agents: three Ubuntu (including a Snort 3 sensor) and one Windows Server</div>
                         </div>
 
                         <div class="slide-panel">
                             <div style="width: 100%; height: 85%; display: flex; justify-content: center; align-items: center;">
-                                <img src="wazuh/11.png" class="borderless-frame" alt="11">
+                                <img src="wazuh/12.png" class="borderless-frame" alt="Failed Windows logon, geolocated to France">
                             </div>
-                            <div class="theater-caption">Cross-Platform Enrollment: Linux Agent Ingestion</div>
+                            <div class="theater-caption">Failed Windows logon, geolocated to France</div>
                         </div>
 
                         <div class="slide-panel">
                             <div style="width: 100%; height: 85%; display: flex; justify-content: center; align-items: center;">
-                                <img src="wazuh/9.png" class="borderless-frame" alt="9">
+                                <img src="wazuh/6.png" class="borderless-frame" alt="Alert: SSH login attempt with a non-existent user (rule 5710)">
                             </div>
-                            <div class="theater-caption">Wazuh 2025 Login Portal</div>
+                            <div class="theater-caption">Alert: SSH login attempt with a non-existent user (rule 5710)</div>
                         </div>
 
                         <div class="slide-panel">
                             <div style="width: 100%; height: 85%; display: flex; justify-content: center; align-items: center;">
-                                <img src="wazuh/6.png" class="borderless-frame" alt="6">
+                                <img src="wazuh/7.png" class="borderless-frame" alt="Active Response: firewall-drop configured for rule 5710 in ossec.conf">
                             </div>
-                            <div class="theater-caption">Continuation of Wazuh alert for repeated invalid SSH login attempts with non-existent users.</div>
+                            <div class="theater-caption">Active Response: firewall-drop configured for rule 5710 in ossec.conf</div>
                         </div>
 
                         <div class="slide-panel">
                             <div style="width: 100%; height: 85%; display: flex; justify-content: center; align-items: center;">
-                                <img src="wazuh/8.png" class="borderless-frame" alt="8">
+                                <img src="wazuh/4.png" class="borderless-frame" alt="Windows agent: registry integrity events, PCI DSS and MITRE ATT&CK mapping">
                             </div>
-                            <div class="theater-caption">Vulnerability Assessment & Critical CVE Tracking for Linux Endpoints</div>
+                            <div class="theater-caption">Windows agent: registry integrity events, PCI DSS and MITRE ATT&CK mapping</div>
                         </div>
 
                         <div class="slide-panel">
                             <div style="width: 100%; height: 85%; display: flex; justify-content: center; align-items: center;">
-                                <img src="wazuh/4.png" class="borderless-frame" alt="4">
+                                <img src="wazuh/8.png" class="borderless-frame" alt="Vulnerability detection on an Ubuntu agent">
                             </div>
-                            <div class="theater-caption">Real-Time File Integrity Monitoring (FIM) & Regulatory Compliance Mapping for Windows Endpoints</div>
+                            <div class="theater-caption">Vulnerability detection on an Ubuntu agent</div>
                         </div>
 
                         <div class="slide-panel">
                             <div style="width: 100%; height: 85%; display: flex; justify-content: center; align-items: center;">
-                                <img src="wazuh/12.png" class="borderless-frame" alt="12">
+                                <img src="wazuh/3.png" class="borderless-frame" alt="CIS Ubuntu 22.04 baseline assessment">
                             </div>
-                            <div class="theater-caption">Decoded Telemetry: Geolocation & Windows Authentication Tracking</div>
+                            <div class="theater-caption">CIS Ubuntu 22.04 baseline assessment</div>
                         </div>
 
                         <div class="slide-panel">
                             <div style="width: 100%; height: 85%; display: flex; justify-content: center; align-items: center;">
-                                <img src="wazuh/10.png" class="borderless-frame" alt="10">
+                                <img src="wazuh/1.png" class="borderless-frame" alt="Manager overview: alert volume by severity">
                             </div>
-                            <div class="theater-caption">Windows Agent Provisioning via Administrative PowerShell Scripting</div>
+                            <div class="theater-caption">Manager overview: alert volume by severity</div>
                         </div>
 
                         <div class="slide-panel">
                             <div style="width: 100%; height: 85%; display: flex; justify-content: center; align-items: center;">
-                                <img src="wazuh/7.png" class="borderless-frame" alt="7">
+                                <img src="wazuh/11.png" class="borderless-frame" alt="Enrolling a Linux agent">
                             </div>
-                            <div class="theater-caption">Configuring the Active Response Engine within ossec.conf to Automate Local Firewall-Drop Rules</div>
+                            <div class="theater-caption">Enrolling a Linux agent</div>
                         </div>
 
                         <div class="slide-panel">
                             <div style="width: 100%; height: 85%; display: flex; justify-content: center; align-items: center;">
-                                <img src="wazuh/3.png" class="borderless-frame" alt="3">
+                                <img src="wazuh/10.png" class="borderless-frame" alt="Enrolling a Windows agent with PowerShell">
                             </div>
-                            <div class="theater-caption">CIS Benchmark Configuration Assessment and Hardening Audit for Ubuntu Linux</div>
+                            <div class="theater-caption">Enrolling a Windows agent with PowerShell</div>
+                        </div>
+
+                        <div class="slide-panel">
+                            <div style="width: 100%; height: 85%; display: flex; justify-content: center; align-items: center;">
+                                <img src="wazuh/9.png" class="borderless-frame" alt="Wazuh dashboard login">
+                            </div>
+                            <div class="theater-caption">Wazuh dashboard login</div>
                         </div>
 
                     </div>

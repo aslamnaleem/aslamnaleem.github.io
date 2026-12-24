@@ -564,6 +564,16 @@ section h2 {
     font-size: 15px;
 }
 
+.contact-card a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-card a:hover {
+    text-decoration: underline;
+}
+
 .contact-card strong {
     color: var(--text-dark);
     margin-right: 5px;
