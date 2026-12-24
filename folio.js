@@ -123,13 +123,30 @@ const shots = [['2', 'Four enrolled agents'], ['12', 'Failed Windows logon, geol
 const dlg = $('#zoom');
 shots.forEach(([f, cap], i) => {
   const b = document.createElement('button');
-  b.className = 'pin reveal'; b.type = 'button'; b.style.setProperty('--r', [-3, 2, -1.5, 3, 1][i % 5] + 'deg');
+  b.className = 'pin'; b.type = 'button'; b.style.setProperty('--r', [-3, 2, -1.5, 3, 1][i % 5] + 'deg');
   b.innerHTML = `<img src="wazuh/${f}.png" alt="" loading="lazy">${cap}`;
   b.onclick = () => { dlg.querySelector('img').src = `wazuh/${f}.png`; dlg.querySelector('img').alt = cap; dlg.querySelector('p').textContent = cap; dlg.showModal(); };
   $('#pins').append(b);
 });
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); else if (e.target.tagName === 'IMG') e.target.classList.toggle('full'); });
 dlg.addEventListener('close', () => dlg.querySelector('img').classList.remove('full'));
+
+/* evidence stays on one row until asked for, so the next project is not far below */
+const strip = $('#pins'), all = $('#evall'), prev = $('#evprev'), next = $('#evnext');
+all.textContent = `Show all ${shots.length}`;
+const ends = () => { prev.disabled = strip.scrollLeft < 8; next.disabled = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 8; };
+[[prev, -1], [next, 1]].forEach(([b, d]) => b.onclick = () => strip.scrollBy({left: d * strip.clientWidth * .85, behavior: still ? 'auto' : 'smooth'}));
+strip.addEventListener('scroll', ends, {passive: true});
+addEventListener('resize', ends);
+all.onclick = () => {
+  const open = strip.classList.toggle('strip') === false;
+  all.textContent = open ? 'Show fewer' : `Show all ${shots.length}`;
+  all.setAttribute('aria-expanded', open);
+  prev.hidden = next.hidden = open;
+  if (!open) { strip.scrollLeft = 0; $('.evhead').scrollIntoView({block: 'center', behavior: 'instant'}); ends(); }
+  onScroll();
+};
+new ResizeObserver(ends).observe(strip);
 
 /* things that arrive when scrolled to */
 $$('h2, .holo, .degrees>div').forEach(el => el.classList.add('reveal'));

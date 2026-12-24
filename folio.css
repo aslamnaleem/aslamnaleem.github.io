@@ -396,3 +396,18 @@ dialog::backdrop{background:#05030acc}
 .threat::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--pink);animation:ring 1.6s ease-out infinite;pointer-events:none}
 @keyframes ring{from{opacity:.9}to{opacity:0;transform:scale(1.25,1.7)}}
 @media(prefers-reduced-motion:reduce){.threat::after{display:none}}
+
+/* ---------- compact evidence and project shortcuts ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.jump a{text-decoration:none;font-size:14px;font-weight:600;padding:9px 16px;border-radius:99px;border:1px solid #ffffff30;background:#ffffff0f;color:#fff}
+.jump a[aria-current]{border-color:var(--pink);box-shadow:0 0 22px -8px var(--pink)}
+.evhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:40px 0 14px}
+.evhead .sub{margin:0}
+.evctl{display:flex;gap:8px}
+.evctl button{font:inherit;font-size:14px;font-weight:600;color:#fff;background:#ffffff12;border:1px solid #ffffff30;border-radius:99px;min-width:42px;height:42px;padding:0 16px;cursor:pointer}
+.evctl #evprev,.evctl #evnext{font-size:24px;line-height:1;padding:0}
+.evctl button:disabled{opacity:.35;cursor:default}
+.evctl [hidden]{display:none}
+.pins.strip{display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:14px 6px 18px;scrollbar-width:none}
+.pins.strip::-webkit-scrollbar{display:none}
+.pins.strip .pin{flex:0 0 min(230px,72%);scroll-snap-align:start}

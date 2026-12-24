@@ -103,6 +103,9 @@
 </section>
 
 <section id="lab">
+  <nav class="jump" aria-label="Projects">
+    <a href="#lab" aria-current="true">Wazuh lab</a><a href="#network">Enterprise network</a><a href="#countdown">Countdown app</a>
+  </nav>
   <h2>Wazuh SIEM/XDR lab on AWS</h2>
   <p class="intro-p">A single-node Wazuh 4.9.2 manager watching four agents on EC2. Pick a point on the map to see what happened there.</p>
   <div class="map">
@@ -118,8 +121,15 @@
     <div class="readout" id="readout" aria-live="polite"></div>
   </div>
 
-  <h3 class="sub">Evidence</h3>
-  <div class="pins" id="pins"></div>
+  <div class="evhead">
+    <h3 class="sub">Evidence</h3>
+    <div class="evctl">
+      <button type="button" id="evprev" aria-label="Previous screenshots">&#8249;</button>
+      <button type="button" id="evnext" aria-label="Next screenshots">&#8250;</button>
+      <button type="button" id="evall" aria-expanded="false" aria-controls="pins">Show all</button>
+    </div>
+  </div>
+  <div class="pins strip" id="pins"></div>
   <p class="more"><a href="wazuh.html">Read the full lab write-up</a></p>
 
 </section>
